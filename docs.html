@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docs — VaultZSol</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  .docs-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    gap: 40px;
+  }
+
+  /* Sidebar */
+  .docs-sidebar { position: sticky; top: 80px; align-self: start; }
+  .docs-sidebar-section { margin-bottom: 28px; }
+  .docs-sidebar-section-title {
+    font-size: 10px;
+    color: var(--text-dimmer);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    padding-left: 12px;
+  }
+  .docs-sidebar-link {
+    display: block;
+    padding: 7px 12px;
+    color: var(--text-dim);
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    margin-bottom: 2px;
+    text-decoration: none;
+  }
+  .docs-sidebar-link:hover { background: var(--sol-purple-dim); color: var(--text); }
+  .docs-sidebar-link.active { background: var(--sol-purple-dim); color: var(--sol-green); }
+
+  /* Content */
+  .docs-content { min-height: 60vh; animation: fadeUp 0.4s ease both; }
+  .docs-content h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .docs-content h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 32px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .docs-content p {
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+  .docs-content a { color: var(--sol-green); cursor: pointer; text-decoration: none; }
+  .docs-content a:hover { text-decoration: underline; }
+  .docs-content strong { color: var(--text); font-weight: 600; }
+
+  .docs-hero-banner {
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(135deg, #0f0f1a, #13131f);
+    border-radius: 14px;
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .docs-hero-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(153,69,255,0.1), rgba(20,241,149,0.05));
+  }
+  .docs-hero-text {
+    font-size: 32px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 1;
+  }
+  .docs-hero-text span { color: rgba(20,241,149,0.7); }
+
+  .docs-breadcrumb {
+    font-size: 11px;
+    color: var(--text-dimmer);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .docs-breadcrumb span { color: var(--text-dim); }
+
+  .docs-disclaimer {
+    background: rgba(255,179,71,0.08);
+    border: 1px solid rgba(255,179,71,0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 24px;
+  }
+  .docs-disclaimer h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--warn);
+    margin-bottom: 8px;
+  }
+  .docs-disclaimer p {
+    color: var(--text-dim);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    .docs-layout { grid-template-columns: 1fr; }
+    .docs-sidebar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="logo-diamond">
+      <svg viewBox="0 0 40 40" fill="none">
+        <polygon points="20,2 38,14 38,26 20,38 2,26 2,14" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <polygon points="20,4 20,20 36,24" fill="rgba(153,69,255,0.7)"/>
+        <polygon points="20,4 20,20 4,24" fill="rgba(153,69,255,0.4)"/>
+        <polygon points="20,20 36,24 20,36" fill="rgba(20,241,149,0.6)"/>
+        <polygon points="20,20 4,24 20,36" fill="rgba(20,241,149,0.3)"/>
+        <polygon points="20,4 36,24 20,20 4,24" fill="rgba(255,255,255,0.08)"/>
+      </svg>
+    </div>
+    <span class="logo-text">vault<span>zsol</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="pools.html">Pools</a></li>
+    <li><a href="staking.html">Staking</a></li>
+    <li><a href="verify.html">Verify</a></li>
+    <li><a href="token.html">VSOL Token</a></li>
+    <li><a href="docs.html" class="active">Docs</a></li>
+  </ul>
+  <button class="btn-connect" id="connectBtn">Connect Wallet</button>
+</nav>
+
+<div class="page-wrap">
+  <div class="docs-layout">
+
+    <div class="docs-sidebar">
+      <div class="docs-sidebar-section">
+        <div class="docs-sidebar-section-title">Intro</div>
+        <a class="docs-sidebar-link active" onclick="showDoc('intro')">🔷 VaultZSol Protocol</a>
+        <a class="docs-sidebar-link" onclick="showDoc('privacy')">🔒 Onchain Privacy</a>
+        <a class="docs-sidebar-link" onclick="showDoc('users')">✅ Verified Users</a>
+      </div>
+      <div class="docs-sidebar-section">
+        <div class="docs-sidebar-section-title">VaultZSol Pools</div>
+        <a class="docs-sidebar-link" onclick="showDoc('howto')">📋 How to use VaultZSol</a>
+        <a class="docs-sidebar-link" onclick="showDoc('fees')">💰 Fees</a>
+        <a class="docs-sidebar-link" onclick="showDoc('faq')">❓ FAQ</a>
+      </div>
+      <div class="docs-sidebar-section">
+        <div class="docs-sidebar-section-title">VSOL Token</div>
+        <a class="docs-sidebar-link" onclick="showDoc('token')">💲 VSOL Token</a>
+        <a class="docs-sidebar-link" onclick="showDoc('staking')">📈 Vault Staking</a>
+      </div>
+    </div>
+
+    <div class="docs-content" id="docs-content-area"></div>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand"><strong>VaultZSol.xyz</strong></div>
+  <div class="footer-copy">© 2026 VaultZSol. All rights reserved.</div>
+  <div class="footer-socials">
+    <a href="#">X (Twitter)</a>
+    <a href="#">Telegram</a>
+    <a href="#">Discord</a>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+  const DOCS = {
+    intro: {
+      content: `
+        <div class="docs-breadcrumb"><span>Intro</span> › VaultZSol Protocol</div>
+        <h1>VaultZSol Protocol</h1>
+        <div class="docs-hero-banner">
+          <div class="docs-hero-text">◆ vault<span>zsol</span></div>
+        </div>
+        <h2>Introduction</h2>
+        <p>VaultZSol is a <strong>privacy-preserving wallet on Solana</strong> that supports arbitrary-amount deposits, transfers, and withdrawals of SOL and USDC. There are no fixed denominations. Users can transact any amount above the minimum threshold.</p>
+        <p>Privacy is achieved through a <strong>UTXO-based model</strong> using Groth16 zero-knowledge proofs with Poseidon hashing. Users can derive cryptographic keys from a Phantom or Solana wallet signature. Shielded balances are tracked as encrypted UTXOs onchain, and only the owner can decrypt and spend them.</p>
+        <p>All deposits pass through a <strong>compliance queue</strong> before entering the pool. Verified users via Coinbase or Civic Pass are auto-approved. Unverified deposits are submitted for compliance screening. Approved deposits enter the pool, while declined deposits are rejected and made refundable.</p>
+        <p>Withdrawals and transfers are submitted through a <strong>relay</strong>, so users never need to hold SOL for gas to transact privately.</p>
+        <div class="docs-disclaimer">
+          <h3>Disclaimer</h3>
+          <p>VaultZSol is experimental software. Use it at your own risk, as the creators are not liable for any losses, damages, or legal issues that may arise. Ensure compliance with your local laws and understand the risks before interacting with the protocol.</p>
+        </div>
+      `
+    },
+    privacy: {
+      content: `
+        <div class="docs-breadcrumb"><span>Intro</span> › Onchain Privacy</div>
+        <h1>Onchain Privacy</h1>
+        <h2>How ZK-SNARKs Work</h2>
+        <p>VaultZSol uses <strong>Groth16 zero-knowledge proofs</strong> to validate transactions without revealing amounts, senders, or receivers onchain. The proof confirms you know a valid spending key without exposing the key itself.</p>
+        <p>Every deposit creates an encrypted UTXO (Unspent Transaction Output) stored onchain. Only the holder of the matching private key can decrypt and spend it.</p>
+        <h2>Poseidon Hashing</h2>
+        <p>Poseidon is a ZK-friendly hash function optimized for use inside SNARK circuits. VaultZSol uses Poseidon to commit to UTXO values and nullifiers, enabling efficient proof generation directly in the browser.</p>
+        <h2>Relay Network</h2>
+        <p>To prevent leaking wallet-to-transaction links via gas payments, VaultZSol routes all withdrawals through a <strong>decentralized relay</strong>. Relayers pay gas and are reimbursed from the protocol fee.</p>
+      `
+    },
+    users: {
+      content: `
+        <div class="docs-breadcrumb"><span>Intro</span> › Verified Users</div>
+        <h1>Verified Users</h1>
+        <h2>Verification Methods</h2>
+        <p>Verified users bypass the screening queue and have deposits auto-approved. Currently supported verification methods on Solana:</p>
+        <p><strong>Coinbase Verification:</strong> Users with a Coinbase Verification attestation onchain are auto-approved. This is based on Coinbase's onchain identity infrastructure.</p>
+        <p><strong>Civic Pass:</strong> Solana wallets holding a valid Civic Pass (identity or CAPTCHA pass) are auto-approved by the VaultZSol smart contract.</p>
+        <p><strong>BABT (Binance Account Bound Token):</strong> Binance Account Bound Token holders are auto-approved.</p>
+        <h2>Unverified Users</h2>
+        <p>Unverified deposits are queued and submitted to our compliance partner for screening. This typically takes under 24 hours. Approved deposits enter the pool; declined deposits are refunded.</p>
+      `
+    },
+    howto: {
+      content: `
+        <div class="docs-breadcrumb"><span>VaultZSol Pools</span> › How to use VaultZSol</div>
+        <h1>How to use VaultZSol</h1>
+        <h2>Step 1 — Connect your Phantom wallet</h2>
+        <p>Click <strong>Connect Wallet</strong> in the top right corner. VaultZSol supports Phantom on Solana. Your vault key is derived from your wallet signature — no extra seed phrase needed.</p>
+        <h2>Step 2 — Deposit SOL or USDC</h2>
+        <p>Navigate to <a href="pools.html">Pools</a> and select your asset. Enter the amount you want to deposit. Your deposit enters the compliance queue (or is auto-approved if you are verified) before being shielded into your vault.</p>
+        <h2>Step 3 — Transfer or Withdraw Privately</h2>
+        <p>Once inside the vault, you can send funds to any Solana address privately. The recipient receives funds with no onchain link to your wallet. Withdrawals are routed through a relay so you never need gas.</p>
+        <h2>Step 4 — Stake VSOL</h2>
+        <p>Earn a share of protocol fees by staking VSOL on the <a href="staking.html">Staking</a> page. The longer you stake, the more boost points you accumulate.</p>
+      `
+    },
+    fees: {
+      content: `
+        <div class="docs-breadcrumb"><span>VaultZSol Pools</span> › Fees</div>
+        <h1>Fees</h1>
+        <h2>Deposit Fee</h2>
+        <p>0% on deposits. VaultZSol does not charge for depositing assets into the pool.</p>
+        <h2>Withdrawal / Transfer Fee</h2>
+        <p>A small protocol fee is applied on withdrawals and private transfers. 100% of this fee is distributed to VSOL stakers. The exact fee is shown before confirming any transaction.</p>
+        <h2>Relay Fee</h2>
+        <p>When using the relay for gasless withdrawals, a small relay fee is deducted from the withdrawal amount to reimburse the relayer for Solana transaction costs.</p>
+      `
+    },
+    faq: {
+      content: `
+        <div class="docs-breadcrumb"><span>VaultZSol Pools</span> › FAQ</div>
+        <h1>FAQ</h1>
+        <h2>Is VaultZSol safe to use?</h2>
+        <p>VaultZSol is experimental software. Smart contracts are audited but no audit is a guarantee of safety. Use amounts you are comfortable risking.</p>
+        <h2>Can I lose my funds?</h2>
+        <p>Your vault key is derived from your wallet. If you lose access to your wallet and have not backed up your vault key separately, recovery may be impossible. Always back up your vault key.</p>
+        <h2>Is VaultZSol legal?</h2>
+        <p>VaultZSol operates as a privacy tool with compliance built in. All deposits undergo compliance screening. Users are responsible for compliance with local laws in their jurisdiction.</p>
+        <h2>What assets are supported?</h2>
+        <p>Currently SOL and USDC on Solana mainnet. More assets will be added based on community governance.</p>
+      `
+    },
+    token: {
+      content: `
+        <div class="docs-breadcrumb"><span>VSOL Token</span> › VSOL Token</div>
+        <h1>VSOL Token</h1>
+        <h2>Overview</h2>
+        <p>VSOL is the native protocol token of VaultZSol. It is used for governance and revenue sharing. 100% of protocol fees are distributed to VSOL stakers.</p>
+        <h2>Tokenomics</h2>
+        <p><strong>Total Supply:</strong> 1,000,000,000 VSOL (1 Billion)</p>
+        <p>Distribution details and vesting schedules will be published at launch. The token is initially distributed via <strong>pump.fun</strong> on Solana.</p>
+        <h2>How to Buy</h2>
+        <p>Visit the <a href="token.html">VSOL Token page</a> for launch details. Token ticker is <strong>$VAULTZ</strong>. CA will be announced on April 8, 2026 at 18:00 UTC.</p>
+      `
+    },
+    staking: {
+      content: `
+        <div class="docs-breadcrumb"><span>VSOL Token</span> › Vault Staking</div>
+        <h1>Vault Staking</h1>
+        <h2>How Staking Works</h2>
+        <p>Deposit VSOL into the staking contract to receive <strong>sVSOL</strong> (staked VSOL). sVSOL appreciates in value relative to VSOL as protocol fees accumulate.</p>
+        <h2>Boost Points</h2>
+        <p>The longer you keep VSOL staked without unstaking, the more <strong>sbfVSOL</strong> (stake-boosted VSOL) you accumulate. sbfVSOL amplifies your share of fee distributions.</p>
+        <h2>Compounding</h2>
+        <p>Use the <strong>Compound</strong> action to automatically restake your pending rewards, maximizing your position and boost points over time.</p>
+      `
+    }
+  };
+
+  function showDoc(key) {
+    document.querySelectorAll('.docs-sidebar-link').forEach(l => l.classList.remove('active'));
+    const activeLink = document.querySelector(`[onclick="showDoc('${key}')"]`);
+    if (activeLink) activeLink.classList.add('active');
+    const doc = DOCS[key];
+    if (doc) {
+      document.getElementById('docs-content-area').innerHTML = doc.content;
+    }
+  }
+
+  // Check URL param for direct doc link
+  const urlDoc = new URLSearchParams(window.location.search).get('doc');
+  showDoc(urlDoc || 'intro');
+</script>
+</body>
+</html>

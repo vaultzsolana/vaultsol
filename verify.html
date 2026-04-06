@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify — VaultZSol</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  .verify-container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .verify-status-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+  }
+  .verify-status-card.not-connected {
+    background: rgba(120,120,160,0.08);
+    border: 1px solid rgba(120,120,160,0.2);
+  }
+  .verify-status-card.not-verified {
+    background: rgba(255,107,107,0.08);
+    border: 1px solid rgba(255,107,107,0.2);
+  }
+  .verify-status-card.verified {
+    background: rgba(20,241,149,0.08);
+    border: 1px solid rgba(20,241,149,0.2);
+  }
+  .verify-status-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .verify-status-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .not-verified .verify-status-title { color: var(--danger); }
+  .verified .verify-status-title { color: var(--sol-green); }
+  .not-connected .verify-status-title { color: var(--text-dim); }
+  .verify-status-desc { font-size: 12px; color: var(--text-dim); }
+  .verify-connect-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .verify-method {
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .verify-method-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .verify-method-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+    line-height: 1.6;
+  }
+  .verify-method-link {
+    font-size: 11px;
+    color: var(--sol-purple);
+    cursor: pointer;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+  .verify-method-link:hover { text-decoration: underline; }
+  .verify-method-status {
+    padding: 10px 16px;
+    background: var(--bg2);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--text-dim);
+    text-align: center;
+    border: 1px solid var(--border2);
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="logo-diamond">
+      <svg viewBox="0 0 40 40" fill="none">
+        <polygon points="20,2 38,14 38,26 20,38 2,26 2,14" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <polygon points="20,4 20,20 36,24" fill="rgba(153,69,255,0.7)"/>
+        <polygon points="20,4 20,20 4,24" fill="rgba(153,69,255,0.4)"/>
+        <polygon points="20,20 36,24 20,36" fill="rgba(20,241,149,0.6)"/>
+        <polygon points="20,20 4,24 20,36" fill="rgba(20,241,149,0.3)"/>
+        <polygon points="20,4 36,24 20,20 4,24" fill="rgba(255,255,255,0.08)"/>
+      </svg>
+    </div>
+    <span class="logo-text">vault<span>zsol</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="pools.html">Pools</a></li>
+    <li><a href="staking.html">Staking</a></li>
+    <li><a href="verify.html" class="active">Verify</a></li>
+    <li><a href="token.html">VSOL Token</a></li>
+    <li><a href="docs.html">Docs</a></li>
+  </ul>
+  <button class="btn-connect" id="connectBtn">Connect Wallet</button>
+</nav>
+
+<div class="page-wrap">
+  <div class="verify-container">
+
+    <div id="verify-status-area">
+      <div class="verify-status-card not-connected">
+        <div class="verify-status-icon">🔗</div>
+        <div>
+          <div class="verify-status-title">Wallet Not Connected</div>
+          <div class="verify-status-desc">Connect your wallet to check your verification status.</div>
+        </div>
+        <div class="verify-connect-btn">
+          <button class="btn-login" onclick="connectPhantom()" style="white-space:nowrap;padding:8px 16px;">Connect</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card verify-method">
+      <div class="verify-method-title">Coinbase Verification</div>
+      <div class="verify-method-desc">If you have a Coinbase Verification attestation, your deposits will be auto-approved.</div>
+      <div class="verify-method-link">Learn more</div>
+      <div class="verify-method-status" id="status-coinbase">Connect wallet to check</div>
+    </div>
+
+    <div class="card verify-method">
+      <div class="verify-method-title">Binance Account</div>
+      <div class="verify-method-desc">If you hold a Binance Account Bound Token (BABT), your deposits will be auto-approved.</div>
+      <div class="verify-method-link">Learn more</div>
+      <div class="verify-method-status" id="status-babt">Connect wallet to check</div>
+    </div>
+
+    <div class="card verify-method">
+      <div class="verify-method-title">Civic Pass</div>
+      <div class="verify-method-desc">If your Solana wallet holds a valid Civic Pass, your deposits will be auto-approved.</div>
+      <div class="verify-method-link">Learn more</div>
+      <div class="verify-method-status" id="status-civic">Connect wallet to check</div>
+    </div>
+
+    <div class="card verify-method">
+      <div class="verify-method-title">Deposit Screening</div>
+      <div class="verify-method-desc">Deposits from non-verified users are screened before entering the pool. This typically takes under 24 hours.</div>
+      <div class="verify-method-link">Learn more</div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand"><strong>VaultZSol.xyz</strong></div>
+  <div class="footer-copy">© 2026 VaultZSol. All rights reserved.</div>
+  <div class="footer-socials">
+    <a href="#">X (Twitter)</a>
+    <a href="#">Telegram</a>
+    <a href="#">Discord</a>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+  function onWalletConnect(addr) {
+    document.getElementById('verify-status-area').innerHTML = `
+      <div class="verify-status-card not-verified">
+        <div class="verify-status-icon">⚠️</div>
+        <div>
+          <div class="verify-status-title">Not Verified — Deposits will be screened</div>
+          <div class="verify-status-desc">Your deposits will be queued for screening. See below for verification options.</div>
+        </div>
+      </div>
+    `;
+    document.getElementById('status-coinbase').textContent = 'Not detected';
+    document.getElementById('status-babt').textContent = 'No BABT token detected';
+    document.getElementById('status-civic').textContent = 'Civic Pass not found';
+  }
+
+  function onWalletDisconnect() {
+    document.getElementById('verify-status-area').innerHTML = `
+      <div class="verify-status-card not-connected">
+        <div class="verify-status-icon">🔗</div>
+        <div>
+          <div class="verify-status-title">Wallet Not Connected</div>
+          <div class="verify-status-desc">Connect your wallet to check your verification status.</div>
+        </div>
+        <div class="verify-connect-btn">
+          <button class="btn-login" onclick="connectPhantom()" style="white-space:nowrap;padding:8px 16px;">Connect</button>
+        </div>
+      </div>
+    `;
+    ['status-coinbase','status-babt','status-civic'].forEach(id => {
+      document.getElementById(id).textContent = 'Connect wallet to check';
+    });
+  }
+</script>
+</body>
+</html>

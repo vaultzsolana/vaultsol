@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staking — VaultZSol</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  .staking-container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .earn-banner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .earn-banner-left h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .earn-banner-left h3 a {
+    color: var(--sol-green);
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .earn-banner-left p {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    max-width: 500px;
+  }
+
+  .overview-title, .dashboard-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .overview-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: var(--bg2);
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .overview-row-left { display: flex; align-items: center; gap: 12px; }
+  .overview-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--sol-purple-dim);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .overview-label { font-size: 13px; color: var(--text-dim); }
+  .overview-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .sub { font-size: 11px; color: var(--sol-green); font-family: 'Space Mono', monospace; font-weight: 400; margin-left: 4px; }
+
+  .dash-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--bg2);
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .dash-row-left { display: flex; align-items: center; gap: 12px; }
+  .dash-icon {
+    width: 32px; height: 32px;
+    border-radius: 9px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .dash-label { font-size: 12px; color: var(--text-dim); }
+  .dash-value { font-size: 13px; color: var(--text); font-weight: 500; }
+
+  .stake-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .stake-action-btn {
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .stake-action-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+    font-weight: 600;
+  }
+  .stake-action-btn:hover:not(.active) {
+    border-color: var(--sol-purple);
+    color: var(--text);
+  }
+
+  .connect-prompt {
+    text-align: center;
+    padding: 40px 30px;
+  }
+  .connect-prompt-icon { font-size: 32px; margin-bottom: 14px; }
+  .connect-prompt h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .connect-prompt p {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .stake-actions { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="logo-diamond">
+      <svg viewBox="0 0 40 40" fill="none">
+        <polygon points="20,2 38,14 38,26 20,38 2,26 2,14" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <polygon points="20,4 20,20 36,24" fill="rgba(153,69,255,0.7)"/>
+        <polygon points="20,4 20,20 4,24" fill="rgba(153,69,255,0.4)"/>
+        <polygon points="20,20 36,24 20,36" fill="rgba(20,241,149,0.6)"/>
+        <polygon points="20,20 4,24 20,36" fill="rgba(20,241,149,0.3)"/>
+        <polygon points="20,4 36,24 20,20 4,24" fill="rgba(255,255,255,0.08)"/>
+      </svg>
+    </div>
+    <span class="logo-text">vault<span>zsol</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="pools.html">Pools</a></li>
+    <li><a href="staking.html" class="active">Staking</a></li>
+    <li><a href="verify.html">Verify</a></li>
+    <li><a href="token.html">VSOL Token</a></li>
+    <li><a href="docs.html">Docs</a></li>
+  </ul>
+  <button class="btn-connect" id="connectBtn">Connect Wallet</button>
+</nav>
+
+<div class="page-wrap">
+  <div class="staking-container">
+
+    <div class="card earn-banner">
+      <div class="earn-banner-left">
+        <h3>Earn Protocol Revenue <a href="docs.html">→</a></h3>
+        <p>100% of protocol revenue is distributed to VSOL stakers. Stake your VSOL to earn revenue and harvest boost points by compounding. The longer you stake, the more boost points you earn.</p>
+      </div>
+    </div>
+
+    <div class="card" id="overview-card">
+      <div class="overview-title">Overview</div>
+      <div class="overview-row">
+        <div class="overview-row-left">
+          <div class="overview-icon">🌐</div>
+          <div class="overview-label">Total Supply</div>
+        </div>
+        <div class="overview-value">1B VSOL</div>
+      </div>
+      <div class="overview-row">
+        <div class="overview-row-left">
+          <div class="overview-icon">🔒</div>
+          <div class="overview-label">Total Staked</div>
+        </div>
+        <div class="overview-value">0.00 sVSOL <span class="sub">[0.00%]</span></div>
+      </div>
+      <div class="overview-row">
+        <div class="overview-row-left">
+          <div class="overview-icon" style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;">%</div>
+          <div class="overview-label">APR</div>
+        </div>
+        <div class="overview-value" style="color:var(--sol-green);">—%</div>
+      </div>
+    </div>
+
+    <!-- Dashboard: shown when connected, prompt when not -->
+    <div class="card" id="dashboard-card">
+      <div class="connect-prompt">
+        <div class="connect-prompt-icon">🔗</div>
+        <h3>Connect Wallet to Stake</h3>
+        <p>Connect your Phantom wallet to view your staking dashboard and start earning protocol revenue.</p>
+        <button class="btn-primary" onclick="connectPhantom()">Connect Phantom</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand"><strong>VaultZSol.xyz</strong></div>
+  <div class="footer-copy">© 2026 VaultZSol. All rights reserved.</div>
+  <div class="footer-socials">
+    <a href="#">X (Twitter)</a>
+    <a href="#">Telegram</a>
+    <a href="#">Discord</a>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+  function onWalletConnect(addr) {
+    document.getElementById('dashboard-card').innerHTML = `
+      <div class="dashboard-title">My Staking Dashboard</div>
+      <div class="dash-row">
+        <div class="dash-row-left"><div class="dash-icon">🔐</div><div class="dash-label">Staked Amount</div></div>
+        <div class="dash-value">0.00 sVSOL</div>
+      </div>
+      <div class="dash-row">
+        <div class="dash-row-left"><div class="dash-icon">⭐</div><div class="dash-label">Stake + Boost</div></div>
+        <div class="dash-value">0.00 sbfVSOL</div>
+      </div>
+      <div class="dash-row">
+        <div class="dash-row-left"><div class="dash-icon">⭐</div><div class="dash-label">Pending Boost</div></div>
+        <div class="dash-value">0.0000 sbfVSOL</div>
+      </div>
+      <div class="dash-row">
+        <div class="dash-row-left"><div class="dash-icon">🎁</div><div class="dash-label">Pending Rewards</div></div>
+        <div class="dash-value">0.0000 VSOL</div>
+      </div>
+      <div class="dash-row">
+        <div class="dash-row-left"><div class="dash-icon">💼</div><div class="dash-label">Wallet Balance</div></div>
+        <div class="dash-value">0.00 VSOL</div>
+      </div>
+      <div class="stake-actions">
+        <button class="stake-action-btn active" onclick="setStakeAction(this)">Stake</button>
+        <button class="stake-action-btn" onclick="setStakeAction(this)">Unstake</button>
+        <button class="stake-action-btn" onclick="setStakeAction(this)">Claim</button>
+        <button class="stake-action-btn" onclick="setStakeAction(this)">Compound</button>
+      </div>
+    `;
+  }
+
+  function onWalletDisconnect() {
+    document.getElementById('dashboard-card').innerHTML = `
+      <div class="connect-prompt">
+        <div class="connect-prompt-icon">🔗</div>
+        <h3>Connect Wallet to Stake</h3>
+        <p>Connect your Phantom wallet to view your staking dashboard and start earning protocol revenue.</p>
+        <button class="btn-primary" onclick="connectPhantom()">Connect Phantom</button>
+      </div>
+    `;
+  }
+
+  function setStakeAction(el) {
+    document.querySelectorAll('.stake-action-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>

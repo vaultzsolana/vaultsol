@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VSOL Token — VaultZSol</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  .token-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+
+  .token-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 56px 44px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Animated rings */
+  .t-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .t-ring-1 { width: 260px; height: 260px; border-color: rgba(153,69,255,0.13); animation: tring 5s ease-in-out infinite; }
+  .t-ring-2 { width: 400px; height: 400px; border-color: rgba(20,241,149,0.07); animation: tring 5s 1.6s ease-in-out infinite; }
+  .t-ring-3 { width: 540px; height: 540px; border-color: rgba(153,69,255,0.04); animation: tring 5s 3.2s ease-in-out infinite; }
+  @keyframes tring {
+    0%,100% { opacity: 0.4; transform: translate(-50%,-50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%,-50%) scale(1.015); }
+  }
+
+  /* Diamond */
+  .t-diamond {
+    position: relative; z-index: 1;
+    width: 88px; height: 88px;
+    margin: 0 auto 28px;
+    animation: floatDiamond 5s ease-in-out infinite;
+  }
+  .t-diamond svg { width: 100%; height: 100%; }
+
+  .t-badge {
+    position: relative; z-index: 1;
+    display: inline-block;
+    background: rgba(153,69,255,0.15);
+    border: 1px solid rgba(153,69,255,0.35);
+    color: var(--sol-purple);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .t-title {
+    position: relative; z-index: 1;
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: -3px;
+    background: linear-gradient(135deg, #fff 20%, var(--sol-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 14px;
+    line-height: 1;
+  }
+
+  .t-desc {
+    position: relative; z-index: 1;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 380px;
+    margin: 0 auto 32px;
+  }
+
+  /* Launch info */
+  .t-launch-box {
+    position: relative; z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(20,241,149,0.08);
+    border: 1px solid rgba(20,241,149,0.22);
+    border-radius: 12px;
+    padding: 11px 22px;
+    margin-bottom: 30px;
+  }
+  .t-launch-label { font-size: 12px; color: var(--sol-green); font-weight: 600; }
+  .t-launch-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* Countdown */
+  .t-countdown {
+    position: relative; z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 36px;
+  }
+  .cd-item {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 16px 18px;
+    min-width: 76px;
+    text-align: center;
+  }
+  .cd-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .cd-lbl {
+    font-size: 9px;
+    color: var(--text-dimmer);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .cd-sep {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    color: var(--text-dimmer);
+    padding-bottom: 14px;
+    font-weight: 700;
+    user-select: none;
+  }
+
+  /* Platform */
+  .t-platform {
+    position: relative; z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .t-platform-lbl { font-size: 12px; color: var(--text-dimmer); }
+  .t-platform-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* CA box */
+  .t-ca {
+    position: relative; z-index: 1;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+  .ca-label { font-size: 10px; color: var(--text-dimmer); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+  .ca-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  /* Socials */
+  .t-socials {
+    position: relative; z-index: 1;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .t-social-btn {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--text-dim);
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .t-social-btn:hover {
+    border-color: var(--sol-green);
+    color: var(--sol-green);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 500px) {
+    .token-card { padding: 40px 20px 36px; }
+    .t-title { font-size: 48px; }
+    .cd-val { font-size: 26px; }
+    .cd-item { min-width: 58px; padding: 12px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="logo-diamond">
+      <svg viewBox="0 0 40 40" fill="none">
+        <polygon points="20,2 38,14 38,26 20,38 2,26 2,14" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <polygon points="20,4 20,20 36,24" fill="rgba(153,69,255,0.7)"/>
+        <polygon points="20,4 20,20 4,24" fill="rgba(153,69,255,0.4)"/>
+        <polygon points="20,20 36,24 20,36" fill="rgba(20,241,149,0.6)"/>
+        <polygon points="20,20 4,24 20,36" fill="rgba(20,241,149,0.3)"/>
+        <polygon points="20,4 36,24 20,20 4,24" fill="rgba(255,255,255,0.08)"/>
+      </svg>
+    </div>
+    <span class="logo-text">vault<span>zsol</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="pools.html">Pools</a></li>
+    <li><a href="staking.html">Staking</a></li>
+    <li><a href="verify.html">Verify</a></li>
+    <li><a href="token.html" class="active">VSOL Token</a></li>
+    <li><a href="docs.html">Docs</a></li>
+  </ul>
+  <button class="btn-connect" id="connectBtn">Connect Wallet</button>
+</nav>
+
+<div class="page-wrap">
+  <div class="token-wrap">
+    <div class="token-card">
+      <!-- Animated rings -->
+      <div class="t-ring t-ring-1"></div>
+      <div class="t-ring t-ring-2"></div>
+      <div class="t-ring t-ring-3"></div>
+
+      <!-- Diamond -->
+      <div class="t-diamond">
+        <svg viewBox="0 0 88 88" fill="none">
+          <defs>
+            <linearGradient id="dg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#9945FF"/>
+              <stop offset="100%" stop-color="#14F195"/>
+            </linearGradient>
+            <filter id="dgl">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <polygon points="44,6 44,44 79,53" fill="rgba(153,69,255,0.75)" filter="url(#dgl)"/>
+          <polygon points="44,6 44,44 9,53" fill="rgba(153,69,255,0.42)"/>
+          <polygon points="44,44 79,53 44,82" fill="rgba(20,241,149,0.65)" filter="url(#dgl)"/>
+          <polygon points="44,44 9,53 44,82" fill="rgba(20,241,149,0.32)"/>
+          <polygon points="44,6 79,53 44,82 9,53" fill="none" stroke="url(#dg)" stroke-width="1.5" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <div class="t-badge">Coming Soon</div>
+      <div class="t-title">$VAULTZ</div>
+      <p class="t-desc">The native token of the VaultZSol privacy protocol on Solana.<br>Stake to earn 100% of protocol revenue.</p>
+
+      <div class="t-launch-box">
+        <span class="t-launch-label">🚀 Launch Date</span>
+        <span class="t-launch-date">April 8, 2026 · 18:00 UTC</span>
+      </div>
+
+      <div class="t-countdown">
+        <div class="cd-item"><div class="cd-val" id="cd-d">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item"><div class="cd-val" id="cd-h">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item"><div class="cd-val" id="cd-m">00</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item"><div class="cd-val" id="cd-s">00</div><div class="cd-lbl">Secs</div></div>
+      </div>
+
+      <div class="t-platform">
+        <span class="t-platform-lbl">Launching on</span>
+        <div class="t-platform-pill">🎯 pump.fun</div>
+      </div>
+
+      <div class="t-ca">
+        <div class="ca-label">Contract Address (CA)</div>
+        <div class="ca-val">Will be announced at launch — follow our socials</div>
+      </div>
+
+      <div class="t-socials">
+        <a href="#" class="t-social-btn">𝕏 Twitter</a>
+        <a href="#" class="t-social-btn">💬 Telegram</a>
+        <a href="#" class="t-social-btn">🌐 Discord</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand"><strong>VaultZSol.xyz</strong></div>
+  <div class="footer-copy">© 2026 VaultZSol. All rights reserved.</div>
+  <div class="footer-socials">
+    <a href="#">X (Twitter)</a>
+    <a href="#">Telegram</a>
+    <a href="#">Discord</a>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+  const LAUNCH = new Date('2026-04-08T18:00:00Z').getTime();
+  function tick() {
+    const diff = LAUNCH - Date.now();
+    const fmt = n => String(Math.max(0,n)).padStart(2,'0');
+    if (diff <= 0) {
+      ['cd-d','cd-h','cd-m','cd-s'].forEach(id => document.getElementById(id).textContent = '00');
+      return;
+    }
+    document.getElementById('cd-d').textContent = fmt(Math.floor(diff/86400000));
+    document.getElementById('cd-h').textContent = fmt(Math.floor((diff%86400000)/3600000));
+    document.getElementById('cd-m').textContent = fmt(Math.floor((diff%3600000)/60000));
+    document.getElementById('cd-s').textContent = fmt(Math.floor((diff%60000)/1000));
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

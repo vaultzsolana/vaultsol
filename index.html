@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VaultZSol — Private Transfers on Solana</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  #page-home {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .home-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+    width: 100%;
+  }
+  .home-left { animation: fadeUp 0.8s ease both; }
+  .home-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sol-green-dim);
+    border: 1px solid rgba(20,241,149,0.25);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: var(--sol-green);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .home-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sol-green);
+    animation: pulse 2s infinite;
+  }
+  .home-title {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -1.5px;
+  }
+  .home-title .hl { color: var(--sol-green); }
+  .home-title .hl2 { color: var(--sol-purple); }
+  .home-desc {
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 36px;
+    max-width: 420px;
+  }
+  .home-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .home-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-diamond-wrap {
+    position: relative;
+    width: 320px; height: 320px;
+  }
+  .hero-diamond-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    background: radial-gradient(circle, rgba(153,69,255,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-diamond { width: 100%; height: 100%; animation: floatDiamond 6s ease-in-out infinite; }
+
+  /* Stats row */
+  .home-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border2);
+  }
+  .home-stat-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .home-stat-lbl {
+    font-size: 11px;
+    color: var(--text-dimmer);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 768px) {
+    .home-content { grid-template-columns: 1fr; padding: 0 24px; gap: 40px; }
+    .home-right { display: none; }
+    .home-title { font-size: 36px; }
+    .home-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="logo-diamond">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="20,2 38,14 38,26 20,38 2,26 2,14" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <polygon points="20,4 20,20 36,24" fill="rgba(153,69,255,0.7)"/>
+        <polygon points="20,4 20,20 4,24" fill="rgba(153,69,255,0.4)"/>
+        <polygon points="20,20 36,24 20,36" fill="rgba(20,241,149,0.6)"/>
+        <polygon points="20,20 4,24 20,36" fill="rgba(20,241,149,0.3)"/>
+        <polygon points="20,4 36,24 20,20 4,24" fill="rgba(255,255,255,0.08)"/>
+      </svg>
+    </div>
+    <span class="logo-text">vault<span>zsol</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="pools.html">Pools</a></li>
+    <li><a href="staking.html">Staking</a></li>
+    <li><a href="verify.html">Verify</a></li>
+    <li><a href="token.html">VSOL Token</a></li>
+    <li><a href="docs.html">Docs</a></li>
+  </ul>
+  <button class="btn-connect" id="connectBtn">Connect Wallet</button>
+</nav>
+
+<div class="page-wrap" id="page-home">
+  <div class="home-content">
+    <div class="home-left">
+      <div class="home-badge">Live on Solana</div>
+      <h1 class="home-title">
+        Send &amp; Receive<br>
+        Funds <span class="hl">Privately</span>
+      </h1>
+      <p class="home-desc">
+        VaultZSol lets trusted users send and receive SOL and USDC privately on Solana, using ZK-SNARKs under the hood. No traces. No history.
+      </p>
+      <div class="home-ctas">
+        <button class="btn-primary" onclick="window.location='pools.html'">Launch App</button>
+        <button class="btn-secondary" onclick="window.location='docs.html'">Read Docs</button>
+      </div>
+      <div class="home-stats">
+        <div>
+          <div class="home-stat-val">$0</div>
+          <div class="home-stat-lbl">Total Value Locked</div>
+        </div>
+        <div>
+          <div class="home-stat-val">0</div>
+          <div class="home-stat-lbl">Total Deposits</div>
+        </div>
+        <div>
+          <div class="home-stat-val">0%</div>
+          <div class="home-stat-lbl">Deposit Fee</div>
+        </div>
+      </div>
+    </div>
+    <div class="home-right">
+      <div class="hero-diamond-wrap">
+        <svg class="hero-diamond" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#9945FF"/>
+              <stop offset="100%" stop-color="#14F195"/>
+            </linearGradient>
+          </defs>
+          <polygon points="150,10 230,40 270,120 270,180 230,260 150,290 70,260 30,180 30,120 70,40" fill="none" stroke="url(#g1)" stroke-width="1" opacity="0.3"/>
+          <polygon points="150,30 150,150 255,175" fill="rgba(153,69,255,0.6)" filter="url(#glow)"/>
+          <polygon points="150,30 150,150 45,175" fill="rgba(153,69,255,0.35)"/>
+          <polygon points="150,150 255,175 150,270" fill="rgba(20,241,149,0.55)" filter="url(#glow)"/>
+          <polygon points="150,150 45,175 150,270" fill="rgba(20,241,149,0.3)"/>
+          <polygon points="150,30 255,175 150,150 45,175" fill="rgba(255,255,255,0.06)"/>
+          <line x1="150" y1="30" x2="150" y2="270" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="45" y1="175" x2="255" y2="175" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div>
+    <div class="footer-brand"><strong>VaultZSol.xyz</strong></div>
+    <div style="font-size:11px;color:var(--text-dimmer);margin-top:2px;">A privacy protocol on Solana</div>
+  </div>
+  <div class="footer-copy">© 2026 VaultZSol. All rights reserved.</div>
+  <div class="footer-socials">
+    <a href="#">X (Twitter)</a>
+    <a href="#">Telegram</a>
+    <a href="#">Discord</a>
+    <a href="docs.html">Docs</a>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+</body>
+</html>
